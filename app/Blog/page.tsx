@@ -64,7 +64,7 @@ export default function BlogPage() {
             className="p-4 sm:p-5 rounded-xl border border-border bg-[var(--muted)] flex flex-col gap-2 hover:border-foreground/20 transition-all duration-300"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-border text-muted-foreground">
+              <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-sm bg-border text-muted-foreground">
                 {post.status}
               </span>
               <div className="flex flex-wrap gap-1.5">

@@ -18,7 +18,6 @@ const nextConfig: NextConfig = {
     optimizePackageImports: [
       "react-icons",
       "lucide-react",
-      "date-fns",
       "framer-motion",
     ],
   },

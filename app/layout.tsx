@@ -3,6 +3,7 @@ import "./globals.css";
 
 import { ThemeProvider } from "next-themes";
 import SmoothScroll from "./_components/SmoothScroll";
+import Railway from "./_components/railway";
 import ClickSpark from "@/components/ClickSpark";
 
 import {
@@ -15,14 +16,14 @@ import {
 /* Fonts                                                                      */
 /* -------------------------------------------------------------------------- */
 
-export const instrumentSerif = Instrument_Serif({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   display: "swap",
   variable: "--font-instrument",
 });
 
-export const newsreader = Newsreader({
+const newsreader = Newsreader({
   subsets: ["latin"],
   weight: "400",
   style: "normal",
@@ -30,7 +31,7 @@ export const newsreader = Newsreader({
   variable: "--font-newsreader",
 });
 
-export const ibmPlexMono = IBM_Plex_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
   display: "swap",
@@ -106,7 +107,6 @@ export const metadata: Metadata = {
     title: "Himanshu Vishwakarma – Full Stack Web Developer",
     description:
       "Projects, case studies, and writing on Next.js, React, and modern web development by Himanshu Vishwakarma.",
-    images: ["/og-image.png"],
     creator: "@himanshu_9148",
   },
 
@@ -182,6 +182,7 @@ export default function RootLayout({
         className={`${newsreader.className} ${ibmPlexMono.variable} ${instrumentSerif.variable}`}
       >
         <SmoothScroll />
+        <Railway />
 
         <ClickSpark
           sparkColor="#808080"
@@ -196,7 +197,6 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            {/* Restored from the original version to preserve layout proportions */}
             <div className="flex justify-center px-4 sm:px-6 relative z-20 min-h-screen overflow-x-hidden">
               <div className="flex flex-col my-4 sm:my-8 w-full max-w-3xl min-w-0">
                 {children}

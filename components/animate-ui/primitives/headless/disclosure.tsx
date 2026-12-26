@@ -9,7 +9,7 @@ import {
   type DisclosureButtonProps as DisclosureButtonPrimitiveProps,
   type DisclosurePanelProps as DisclosurePanelPrimitiveProps,
 } from '@headlessui/react';
-import { motion, AnimatePresence, type HTMLMotionProps } from 'motion/react';
+import { motion, AnimatePresence, type HTMLMotionProps } from 'framer-motion';
 
 import { getStrictContext } from '@/lib/get-strict-context';
 

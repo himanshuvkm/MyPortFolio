@@ -1,0 +1,77 @@
+.scene {
+  position: fixed;
+  inset: auto 0 0;
+  height: clamp(65px, 10vw, 170px);
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--foreground);
+  fill: currentColor;
+  opacity: 0.35;
+  mask-image: linear-gradient(90deg, black, #0003 25% 75%, black);
+}
+
+.land {
+  width: 100%;
+  height: 100%;
+}
+
+.train {
+  position: absolute;
+  bottom: 27%;
+  left: 4%;
+  width: clamp(94px, 14vw, 224px);
+}
+
+.light {
+  fill: var(--background);
+}
+
+:global(.dark) .light {
+  fill: #ffce78;
+}
+
+.smoke {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .train {
+    left: 0;
+    animation: crossing 42s linear infinite -5s;
+  }
+
+  .smoke {
+    animation: puff 2s ease-out infinite;
+  }
+}
+
+@keyframes crossing {
+  from {
+    transform: translateX(-100%);
+  }
+  72%,
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes puff {
+  from {
+    transform: translate(2px, 3px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.55;
+  }
+  to {
+    transform: translate(-8px, -3px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 850px) {
+  .scene {
+    opacity: 0.22;
+    mask-image: linear-gradient(90deg, black, #0006 28% 72%, black);
+  }
+}

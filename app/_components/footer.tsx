@@ -1,53 +1,37 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { format } from "date-fns";
+import { useEffect, useState } from "react";
 import { VisitorCounter } from "@/components/visitor-counter";
 import { Mail, Github, Linkedin, Paperclip } from "lucide-react";
 import { SiX } from "react-icons/si";
 import Link from "next/link";
 
-let cachedTime: string | null = null;
-const listeners = new Set<() => void>();
-let timerId: ReturnType<typeof setInterval> | null = null;
+const clock = new Intl.DateTimeFormat("en-US", {
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: true,
+});
 
-function subscribeToTimer(callback: () => void) {
-  listeners.add(callback);
-  if (listeners.size === 1) {
-    cachedTime = format(new Date(), "hh:mm:ss a");
-    timerId = setInterval(() => {
-      cachedTime = format(new Date(), "hh:mm:ss a");
-      listeners.forEach((l) => l());
-    }, 1000);
-  }
-  return () => {
-    listeners.delete(callback);
-    if (listeners.size === 0 && timerId) {
-      clearInterval(timerId);
-      timerId = null;
-      cachedTime = null;
-    }
-  };
-}
+function LocalTime() {
+  const [time, setTime] = useState("--:--:-- --");
 
-function getClientTime(): string | null {
-  if (cachedTime === null) {
-    cachedTime = format(new Date(), "hh:mm:ss a");
-  }
-  return cachedTime;
-}
+  useEffect(() => {
+    const tick = () => setTime(clock.format().replace(/\s/g, " "));
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
-function getServerTime(): string | null {
-  return null;
+  return (
+    <p className="font-mono">
+      <span className="hidden sm:inline">{time}</span>
+      <span className="sm:hidden">{time.replace(/:\d{2} /, " ")}</span>
+    </p>
+  );
 }
 
 export default function Footer() {
-  const currentTime = useSyncExternalStore(
-    subscribeToTimer,
-    getClientTime,
-    getServerTime
-  );
-
   return (
     <footer className="mt-6 pt-4 text-sm text-[var(--graytext)]">
       <hr className="pb-4 border-[var(--border)]" />
@@ -135,20 +119,7 @@ export default function Footer() {
                 <VisitorCounter />
               </span>
             </div>
-            <p className="font-mono">
-              {currentTime ? (
-                <>
-                  <span className="hidden sm:inline">
-                    {currentTime}
-                  </span>
-                  <span className="sm:hidden">
-                    {currentTime.replace(/:\d{2} /, " ")}
-                  </span>
-                </>
-              ) : (
-                <span>--:--:-- --</span>
-              )}
-            </p>
+            <LocalTime />
           </div>
         </div>
 
