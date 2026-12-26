@@ -36,7 +36,6 @@ import {
   Boxes,
   Code2,
   Workflow,
-  Sparkles,
 } from "lucide-react";
 import Magnet from "@/components/Magnet";
 
@@ -123,10 +122,6 @@ export default function Skills() {
         <h2 className="text-2xl font-[Instrument_Serif] tracking-wide">
           Skills
         </h2>
-        <span className="text-xs text-muted-foreground hidden sm:inline-flex items-center gap-1">
-          <Sparkles size={12} className="text-amber-500" />
-          Hover or click tags to rearrange
-        </span>
       </div>
 
       {/* Category Tags */}
