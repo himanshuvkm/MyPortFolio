@@ -125,3 +125,101 @@
     -moz-osx-font-smoothing: grayscale;
   }
 }
+
+.portfolio :is(h1, h2) {
+  font-family: var(--font-instrument), serif;
+}
+
+.portfolio h2 {
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.portfolio :is(nav, section) a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #0d9488;
+}
+
+.portfolio {
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Repeat the soft color washes down long pages, independently of the dot grid. */
+body {
+  --dot: #175c5624;
+  --teal-wash: #a0ded859;
+  --gold-wash: #f6db9b40;
+  background-color: #f8faf8;
+  background-image:
+    radial-gradient(circle, var(--dot) 0.8px, transparent 1.1px),
+    radial-gradient(ellipse 85% 40% at 18% 40%, var(--teal-wash), transparent),
+    radial-gradient(ellipse 75% 35% at 90% 65%, var(--gold-wash), transparent);
+  background-size: 22px 22px, 100% 76rem, 100% 76rem;
+}
+
+.dark body {
+  --dot: #a0dfdb22;
+  --teal-wash: #14666155;
+  --gold-wash: #97744526;
+  background-color: #101414;
+}
+
+@keyframes sunrise {
+  from { transform: translateY(42px); }
+}
+
+@keyframes glide {
+  to { transform: translate(34px, -8px); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover-sun {
+    animation: sunrise 1.6s cubic-bezier(.2, .7, .2, 1);
+  }
+
+  .cover-birds {
+    animation: glide 12s ease-in-out infinite alternate;
+  }
+
+  .cover-clouds {
+    animation: glide 24s ease-in-out infinite alternate-reverse;
+  }
+
+  .portfolio header > :is(h1, h1 ~ *) {
+    animation: rise-in 500ms ease-out backwards;
+  }
+
+  .portfolio header > p { animation-delay: 90ms; }
+  .portfolio header > :last-child { animation-delay: 160ms; }
+
+  @supports (animation-timeline: view()) {
+    .portfolio > :is(section, div):not(:focus-within, :target) {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 16vh;
+    }
+  }
+
+  #projects article,
+  .portfolio header a {
+    transition: translate 200ms ease-out, box-shadow 200ms ease-out;
+  }
+
+  @media (hover: hover) {
+    #projects article:hover {
+      translate: 0 -4px;
+      box-shadow: 0 12px 28px #0b474318;
+    }
+
+    .portfolio header a:hover {
+      translate: 0 -2px;
+    }
+  }
+}

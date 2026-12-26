@@ -142,7 +142,7 @@ const jsonLdData = {
       sameAs: [
         "https://github.com/himanshuvkm",
         "https://x.com/himanshu_9148",
-        "https://www.linkedin.com/in/himanshu-vishwakarma-2275a5354",
+        "https://www.linkedin.com/in/himanshuvkm",
       ],
 
       jobTitle: "Full Stack Web Developer",

@@ -22,7 +22,7 @@ export default function GitHubActivity() {
   return (
     <div className="w-full">
       <h2 className="text-2xl font-[Instrument_Serif] tracking-wide mb-4">
-        Github Activities
+        GitHub activity
       </h2>
       <div className="w-full overflow-x-auto pb-2 rounded-xl border border-[var(--border)] bg-[var(--muted)] p-3 sm:p-4">
         <div className="min-w-[650px] flex justify-center">

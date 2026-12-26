@@ -79,7 +79,7 @@ export default function Footer() {
         </Link>
 
         <Link
-          href="https://www.linkedin.com/in/himanshu-vishwakarma-2275a5354"
+          href="https://www.linkedin.com/in/himanshuvkm"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-2 hover:text-strong transition-colors"

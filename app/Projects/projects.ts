@@ -11,8 +11,8 @@ export const projects = [
   {
     emoji: "🔗",
     title: "SnapURL (URL Shortener with Analytics)",
-    link: "https://snapurll.vercel.app",
-    demo: "https://github.com/himanshuvkm/snapurl",
+    demo: "https://snapurll.vercel.app",
+    link: "https://github.com/himanshuvkm/snapurl",
     image: snapurlimg,
     category: "Full Stack | Backend-Heavy",
     description:

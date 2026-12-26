@@ -1,130 +1,45 @@
-import { SiX } from "react-icons/si";
-import { IoLogoGithub } from "react-icons/io5";
 import Link from "next/link";
-import { FaLinkedin } from "react-icons/fa";
+import { ArrowUpRight, FileText, Mail, MapPin } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiX } from "react-icons/si";
 import ModeToggle from "./mode";
 import HeroAvatar from "./hero-avatar";
 
-function MailIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 134 100"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <g clipPath="url(#clip0)">
-        <path
-          d="M9.09091 100H30.303V48.4848L0 25.7576V90.9091C0 95.9394 4.07576 100 9.09091 100Z"
-          fill="#4285F4"
-        />
-        <path
-          d="M103.03 100H124.242C129.273 100 133.333 95.9242 133.333 90.9091V25.7576L103.03 48.4848"
-          fill="#34A853"
-        />
-        <path
-          d="M103.03 9.09091V48.4848L133.333 25.7576V13.6364C133.333 2.39394 120.5 -4.01515 111.515 2.72727"
-          fill="#FBBC04"
-        />
-        <path
-          d="M30.303 48.4848V9.09091L66.6667 36.3636L103.03 9.09091V48.4848L66.6667 75.7576"
-          fill="#EA4335"
-        />
-        <path
-          d="M0 13.6364V25.7576L30.303 48.4848V9.09091L21.8182 2.72727C12.8182 -4.01515 0 2.39394 0 13.6364"
-          fill="#C5221F"
-        />
-      </g>
-      <defs>
-        <clipPath id="clip0">
-          <rect width="133.333" height="100" fill="white" />
-        </clipPath>
-      </defs>
-    </svg>
-  );
-}
-
 export default function Hero() {
   return (
-    <div className="flex flex-col gap-4 mt-2 sm:mt-4">
-      {/* Avatar & Theme Toggle */}
-      <div className="flex items-start justify-between">
-        <HeroAvatar />
-
-        {/* Theme Toggle with slight top padding */}
-        <div className="pt-2 sm:pt-3">
-          <ModeToggle />
-        </div>
+    <header>
+      <nav aria-label="Portfolio" className="flex items-center gap-3 sm:gap-6 mb-5 font-sans text-xs min-[370px]:text-sm">
+        <span className="mr-auto font-mono text-xl font-bold">hv<span className="text-teal-600">.</span></span>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <Link href="/Contact">Contact</Link>
+        <ModeToggle />
+      </nav>
+      <HeroAvatar />
+      <div className="flex justify-end items-center gap-5 h-14 text-lg">
+        <a href="https://github.com/himanshuvkm" aria-label="GitHub"><FaGithub /></a>
+        <a href="https://www.linkedin.com/in/himanshuvkm" aria-label="LinkedIn"><FaLinkedin /></a>
+        <a href="https://x.com/himanshu_9148" aria-label="X"><SiX size={15} /></a>
+        <a href="mailto:himanshuvkm252@gmail.com" aria-label="Email"><Mail size={19} /></a>
       </div>
-
-      {/* Text Section */}
-      <div className="space-y-2 mt-3">
-        {/* Name + Icons */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <h1 className="text-3xl font-[Instrument_Serif] text-left">
-            Himanshu Vishwakarma
-          </h1>
-
-          <div className="flex items-center justify-start sm:justify-end gap-4">
-            <Link href="https://github.com/himanshuvkm" target="_blank" aria-label="GitHub Profile">
-              <IoLogoGithub
-                size={20}
-                className="text-[#333] dark:text-white hover:scale-110 transition"
-              />
-            </Link>
-
-            <Link href="https://x.com/himanshu_9148" target="_blank" aria-label="Twitter Profile">
-              <SiX
-                size={16}
-                className="text-black dark:text-white hover:scale-110 transition"
-              />
-            </Link>
-
-            <Link
-              href="https://www.linkedin.com/in/himanshu-vishwakarma-2275a5354"
-              target="_blank"
-              aria-label="LinkedIn Profile"
-            >
-              <FaLinkedin
-                size={20}
-                className="text-[#0A66C2] hover:scale-110 transition"
-              />
-            </Link>
-
-            <Link href="mailto:himanshuvkm252@gmail.com" aria-label="Send Email">
-              <MailIcon />
-            </Link>
-          </div>
-        </div>
-
-        <p className="text-gray-600 dark:text-muted-foreground text-left">
-          Full Stack Web Developer
-        </p>
-
-        <p className="text-md text-[var(--graytext)] leading-relaxed">
-          I am a{" "}
-          <span className="font-bold tracking-wide">
-            Full Stack Web Developer
-          </span>{" "}
-          passionate about crafting beautiful, high-performance web experiences.
-          Specializing in modern frameworks like{" "}
-          <span className="font-bold tracking-wide">Next.js, React, and TypeScript</span>,
-          I build scalable applications with robust backend systems using{" "}
-          <span className="font-bold tracking-wide">MongoDB and PostgreSQL</span>.
-          Blending development and design, I create clean interfaces that look{" "}
-          <span className="font-medium">clean and feel effortless</span> to use.
-          Always learning, building, and optimizing code for speed and search engine visibility. Feel
-          free to check out my{" "}
-          <Link href="/Projects" className="underline hover:text-foreground font-semibold">
-            projects
-          </Link>{" "}
-          or{" "}
-          <Link href="/Contact" className="underline hover:text-foreground font-semibold">
-            get in touch
-          </Link>.
-        </p>
+      <h1 className="text-[clamp(2.25rem,8vw,4rem)] leading-tight">Himanshu Vishwakarma</h1>
+      <div className="flex items-center flex-wrap gap-x-4 gap-y-1 font-sans text-sm">
+        <span className="font-semibold text-teal-800 dark:text-teal-300">Full Stack Developer</span>
+        <span className="flex items-center gap-1 text-foreground/70"><MapPin size={14} />Delhi, India</span>
       </div>
-    </div>
+      <p className="mt-5 max-w-2xl text-base sm:text-[17px] leading-relaxed text-foreground/80">
+        I build web apps with TypeScript, Next.js and Node.js. My recent work ranges from
+        mapping live camera feeds at AarogyalinQ to writing a sync engine that lets people edit the same document offline.
+      </p>
+      <div className="mt-5 flex gap-3 text-sm font-sans font-medium">
+        <a href="/Himanshu_Vishwakarma_Resume.pdf" target="_blank" rel="noopener"
+          className="flex items-center gap-2 rounded-lg bg-teal-800 text-white px-4 py-3 hover:bg-teal-700">
+          <FileText size={16} /> View résumé
+        </a>
+        <Link href="/Contact" className="flex items-center gap-2 border rounded-lg px-4 py-3 hover:bg-muted">
+          Get in touch <ArrowUpRight size={16} />
+        </Link>
+      </div>
+    </header>
   );
 }
