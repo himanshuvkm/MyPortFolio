@@ -80,14 +80,13 @@ export default function Footer() {
           <span>Mail</span>
         </Link>
 
-        <a
-          href="/Himanshu_Vishwakarma_Resume.pdf"
-          download="Himanshu_Vishwakarma_Resume.pdf"
+        <Link
+          href="/Resume"
           className="flex items-center gap-2 hover:text-strong transition-colors"
         >
           <Paperclip size={16} />
           <span>Resume</span>
-        </a>
+        </Link>
       </div>
 
       <hr className="pb-4 border-[var(--border)]" />

@@ -83,8 +83,8 @@ export default function Home() {
         <div className="grid sm:grid-cols-2 gap-5">
           {highlights.map(({ project, name, summary }) => (
             <article key={name} className="flex flex-col rounded-2xl border overflow-hidden bg-card">
-              <a href={project.demo} className="overflow-hidden">
-                <Image src={project.image} alt={`Try ${name}`} sizes="(min-width: 640px) 375px, 100vw"
+              <a href={project.demo} aria-label={`Open ${name} live demo`} className="overflow-hidden">
+                <Image src={project.image} alt={project.imageAlt} sizes="(min-width: 640px) 375px, 100vw"
                   className="aspect-video object-cover object-top motion-safe:transition-transform hover:scale-105" />
               </a>
               <div className="flex flex-1 flex-col p-5 gap-3">

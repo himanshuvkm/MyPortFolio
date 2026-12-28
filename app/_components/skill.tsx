@@ -203,7 +203,7 @@ export default function Skills() {
                       }
                     `}
                   >
-                    <span className="text-sm shrink-0">{skill.icon}</span>
+                    <span aria-hidden="true" className="text-sm shrink-0">{skill.icon}</span>
                     <span className="whitespace-nowrap">{skill.name}</span>
                   </span>
                 </Magnet>

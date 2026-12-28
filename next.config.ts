@@ -7,6 +7,7 @@ const cspHeader = `
     img-src 'self' blob: data: https:;
     font-src 'self' data: https:;
     connect-src 'self' https://*.upstash.io https://api.github.com https://github-contributions-api.jogruber.de;
+    frame-src 'self' https://drive.google.com;
     object-src 'none';
     base-uri 'self';
     form-action 'self';

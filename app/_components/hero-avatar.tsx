@@ -1,5 +1,5 @@
 import Image from "next/image";
-import logo from "@/public/logome.jpg";
+import logo from "@/public/logome.jpeg";
 
 // Layered ridgelines and pine silhouettes for the profile cover.
 export default function HeroAvatar() {
@@ -31,7 +31,7 @@ export default function HeroAvatar() {
             transform={`translate(${x} ${178 - edge * 91 - scale * 48}) scale(${scale})`} />;
         })}
       </svg>
-      <Image src={logo} alt="Himanshu’s avatar" priority
+      <Image src={logo} alt="Himanshu’s black-and-white avatar of a figure in a suit and straw hat" priority
         className="absolute -bottom-10 left-5 size-24 rounded-full bg-background border-4 border-background object-cover motion-safe:transition-transform hover:rotate-6" />
     </div>
   );

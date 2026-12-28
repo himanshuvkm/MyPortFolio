@@ -3,6 +3,7 @@ import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 
 export type Project = {
   image: string | StaticImageData;
+  imageAlt: string;
   title: string;
   demo: string;
   link: string;
@@ -46,7 +47,7 @@ export default function ProjectCard({
       >
         <Image
           src={project.image}
-          alt={project.title}
+          alt={project.imageAlt}
           fill
           placeholder="blur"
           priority={priority}

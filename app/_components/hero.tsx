@@ -32,9 +32,7 @@ export default function Hero() {
         mapping live camera feeds at AarogyalinQ to writing a sync engine that lets people edit the same document offline.
       </p>
       <div className="mt-2 flex gap-6 text-sm font-boldfor [&_a]:underline [&_a]:decoration-foreground/30 [&_a]:underline-offset-4 [&_a:hover]:decoration-current">
-        <a href="/Himanshu_Vishwakarma_Resume.pdf" target="_blank" rel="noopener">
-          View résumé
-        </a>
+        <Link href="/Resume">View résumé</Link>
         <Link href="/Contact">Get in touch</Link>
       </div>
     </header>
