@@ -4,8 +4,9 @@ import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 export type Project = {
   image: string | StaticImageData;
   imageAlt: string;
+  showFullImage?: boolean;
   title: string;
-  demo: string;
+  demo?: string;
   link: string;
   description: string;
   tech: string[];
@@ -52,11 +53,11 @@ export default function ProjectCard({
           placeholder="blur"
           priority={priority}
           sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 360px"
-          className="
-            object-cover rounded-lg
+          className={`
+            ${project.showFullImage ? "object-contain" : "object-cover"} rounded-lg
             transition-transform duration-300 ease-out
             group-hover:scale-105
-          "
+          `}
         />
       </div>
 
@@ -70,22 +71,24 @@ export default function ProjectCard({
             </TitleTag>
 
             <div className="flex items-center gap-2 shrink-0">
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.title} live demo`}
-                className="
-                  p-2 text-xs rounded-md
-                  bg-[var(--muted)]
-                  border border-[var(--border)]
-                  hover:bg-[color-mix(in oklch, var(--muted), black 8%)]
-                  hover:text-foreground
-                  transition
-                "
-              >
-                <FaExternalLinkAlt size={11} />
-              </a>
+              {project.demo && (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} live demo`}
+                  className="
+                    p-2 text-xs rounded-md
+                    bg-[var(--muted)]
+                    border border-[var(--border)]
+                    hover:bg-[color-mix(in oklch, var(--muted), black 8%)]
+                    hover:text-foreground
+                    transition
+                  "
+                >
+                  <FaExternalLinkAlt size={11} />
+                </a>
+              )}
 
               <a
                 href={project.link}

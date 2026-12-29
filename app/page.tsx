@@ -14,18 +14,9 @@ import Skills from "./_components/skill";
 import { projects } from "./Projects/projects";
 import Footer from "./_components/footer";
 
-const highlights = [
-  {
-    project: projects[0],
-    name: "SnapURL",
-    summary: "I cut redirect latency from about 70 ms for a database lookup to under 10 ms on Redis cache hits. The service also tracks clicks and limits requests per IP.",
-  },
-  {
-    project: projects[1],
-    name: "Braid",
-    summary: "I built a collaborative editor with a custom RGA-based CRDT. It queues edits offline and merges them when the WebSocket reconnects.",
-  },
-];
+const highlights = ["Braid", "Pace"].flatMap((name) =>
+  projects.filter((project) => project.name === name)
+);
 
 export default function Home() {
   return (
@@ -81,17 +72,17 @@ export default function Home() {
           <Link href="/Projects" className="text-sm">View all →</Link>
         </div>
         <div className="grid sm:grid-cols-2 gap-5">
-          {highlights.map(({ project, name, summary }) => (
-            <article key={name} className="flex flex-col rounded-2xl border overflow-hidden bg-card">
-              <a href={project.demo} aria-label={`Open ${name} live demo`} className="overflow-hidden">
+          {highlights.map((project) => (
+            <article key={project.title} className="flex flex-col rounded-2xl border overflow-hidden bg-card">
+              <a href={project.demo ?? project.link} aria-label={project.demo ? `Open ${project.name} live demo` : `View ${project.name} on GitHub`} className="overflow-hidden">
                 <Image src={project.image} alt={project.imageAlt} sizes="(min-width: 640px) 375px, 100vw"
                   className="aspect-video object-cover object-top motion-safe:transition-transform hover:scale-105" />
               </a>
               <div className="flex flex-1 flex-col p-5 gap-3">
-                <h3 className="text-xl font-semibold tracking-tight">{name}</h3>
-                <p className="text-foreground/75 leading-relaxed">{summary}</p>
+                <h3 className="text-xl font-semibold tracking-tight">{project.name}</h3>
+                <p className="text-foreground/75 leading-relaxed">{project.summary}</p>
                 <div className="mt-auto flex gap-5 text-sm font-medium">
-                  <a className="flex items-center gap-1" href={project.demo}>Live demo <ArrowUpRight size={15} /></a>
+                  {project.demo && <a className="flex items-center gap-1" href={project.demo}>Live demo <ArrowUpRight size={15} /></a>}
                   <a href={project.link}>GitHub</a>
                 </div>
               </div>

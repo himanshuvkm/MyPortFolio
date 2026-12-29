@@ -1,3 +1,4 @@
+import paceimg from "@/public/pace-demo.png";
 import fintrackimg from "@/public/fintrack.png";
 import readmeaiimg from "@/public/readmeai.png";
 import chatimg from "@/public/retrochat.jpg";
@@ -6,7 +7,23 @@ import braidimg from "@/public/braid.png";
 
 export const projects = [
   {
+    emoji: "🏃",
+    name: "Pace",
+    title: "Pace (Running Partner App)",
+    link: "https://github.com/himanshuvkm/pace",
+    image: paceimg,
+    showFullImage: true,
+    imageAlt: "Pace mobile screens for finding runners, managing invites, reviewing runs, and exploring routes",
+    category: "Full Stack | Mobile",
+    summary: "I built Pace so runners can find someone nearby who runs at their speed and fits their schedule. A single invite brings together the route, meeting spot, and start time.",
+    description:
+      "Pace lets runners filter nearby partners by pace and availability, draw a route or import a GPX file, and invite someone to join. I built the React Native app and Node.js backend, using WebSockets for live chat so partners can share a location pin or flag a late arrival.",
+    tech: ["React Native", "Expo", "TypeScript", "Node.js", "Express", "MongoDB", "WebSockets", "Leaflet"],
+  },
+  {
     emoji: "🔗",
+    name: "SnapURL",
+    summary: "I cut redirect latency from about 70 ms for a database lookup to under 10 ms on Redis cache hits. The service also tracks clicks and limits requests per IP.",
     title: "SnapURL (URL Shortener with Analytics)",
     demo: "https://snapurll.vercel.app",
     link: "https://github.com/himanshuvkm/snapurl",
@@ -27,8 +44,10 @@ export const projects = [
       "GitHub Actions",
     ],
   },
-    {
+  {
     emoji: "🧬",
+    name: "Braid",
+    summary: "I built a collaborative editor with a custom RGA-based CRDT. It queues edits offline and merges them when the WebSocket reconnects.",
     title: "Braid (Real-Time Collaborative Editor)",
     link: "https://github.com/himanshuvkm/braid",
     demo: "https://braidd.vercel.app",
